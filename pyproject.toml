@@ -1,0 +1,52 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "urban-shade-subgrid"
+version = "0.1.0"
+description = "Physically constrained subgrid parameterization of urban shortwave shading"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "scipy>=1.11",
+  "pandas>=2.0",
+  "PyYAML>=6.0",
+  "matplotlib>=3.8",
+]
+
+[project.optional-dependencies]
+geo = [
+  "geopandas>=1.0",
+  "pyproj>=3.6",
+  "rasterio>=1.3",
+  "xarray>=2024.1",
+  "netCDF4>=1.6",
+]
+stats = [
+  "statsmodels>=0.14",
+  "scikit-learn>=1.4",
+  "patsy>=1.0",
+  "seaborn>=0.13",
+]
+notebook = [
+  "jupyterlab>=4.0",
+  "notebook>=7.0",
+  "ipykernel>=6.0",
+  "ipywidgets>=8.0",
+]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+urban-shade = "urban_shade.cli:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

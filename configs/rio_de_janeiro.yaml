@@ -1,0 +1,49 @@
+location:
+  name: Rio de Janeiro
+  slug: rio_de_janeiro
+  city_id_field: CityID3280
+  city_id: 981
+  city_shapefile: "${DATA_ROOT}/city_boundaries/GUB2018_3280.shp"
+  projected_crs: EPSG:32723
+  target_resolution_m: 500.0
+  buffer_m: 1000.0
+
+data:
+  lai_monthly_template: "${DATA_ROOT}/modis_lai/Cities_MODIS_LAI_500m_2019_{month:02d}_Merged.tif"
+  lai_annual: "${DATA_ROOT}/modis_lai/Settlement_LAI_500m_2019_Merged_scaled.tif"
+  vegetation_height: "${DATA_ROOT}/canopy_height/Urban_CanopyHeight_30m_2019_Global.vrt"
+  building_height: "${DATA_ROOT}/ghsl_height/Height_500m_Cleaned_2020.tif"
+  ghsl_built_surface: "${DATA_ROOT}/ghsl_built_surface/BS_Clipped_2020.tif"
+  era5_ssrd: "${DATA_ROOT}/era5/SSR_2019_HOURLY.nc"
+  fdir_csv: "${DATA_ROOT}/fdir/Cities_Panel_FDIR_2019_Cleaned.csv"
+  dem: "${DATA_ROOT}/dem/Cities_Masked_DEM_1km.tif"
+
+time:
+  year: 2019
+  lai_month: 7
+
+model:
+  coarse_resolution_m: 500.0
+  subcell_resolution_m: 25.0
+  vertical_resolution_m: 5.0
+  evaluation_resolution_m: 100.0
+  extinction_coefficient: 0.5
+  clumping_index: 0.9
+  crown_fraction: 0.7
+  lai_default_when_vh_strong: 1.5
+  lai_fallback_height_m: 3.0
+
+solar:
+  directions:
+    - {azimuth_deg: 90.0, elevation_deg: 20.0}
+    - {azimuth_deg: 180.0, elevation_deg: 20.0}
+    - {azimuth_deg: 270.0, elevation_deg: 20.0}
+    - {azimuth_deg: 90.0, elevation_deg: 35.0}
+    - {azimuth_deg: 180.0, elevation_deg: 35.0}
+    - {azimuth_deg: 270.0, elevation_deg: 35.0}
+    - {azimuth_deg: 90.0, elevation_deg: 50.0}
+    - {azimuth_deg: 180.0, elevation_deg: 50.0}
+    - {azimuth_deg: 270.0, elevation_deg: 50.0}
+
+output:
+  directory: results/rio_de_janeiro

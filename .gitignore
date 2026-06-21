@@ -1,0 +1,31 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+build/
+dist/
+*.egg-info/
+
+# Local data and generated outputs
+data/raw/
+data/interim/
+results/
+*.laz
+*.las
+*.tif
+*.tiff
+*.vrt
+*.nc
+*.npz
+*.gdb/
+
+# Manuscripts and local Word lock files
+*.docx
+~$*
+~WRL*.tmp
+
+# Notebook runtime files
+.ipynb_checkpoints/

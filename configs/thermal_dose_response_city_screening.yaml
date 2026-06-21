@@ -1,0 +1,50 @@
+study:
+  year: 2019
+  city_configs:
+    - phoenix.yaml
+    - paris.yaml
+    - new_delhi.yaml
+    - madrid.yaml
+
+data:
+  lst_t2m_directory: "${DATA_ROOT}/daily_lst_t2m_2019"
+  lst_t2m_pattern: "Cities_Daily_LST_T2m_500m_WGS1984_2019_*_Merged.tif"
+  era5_city_daily_csv: "${DATA_ROOT}/weather/ERA5_City_Daily_2019.csv"
+  wind_city_daily_csv: "${DATA_ROOT}/weather/Cities_Panel_Wind_2019_Cleaned.csv"
+  precipitation_city_daily_csv: "${DATA_ROOT}/weather/Cities_Panel_Precip_2019_Cleaned.csv"
+  gdal_bin: "${CUPY_ENV_PREFIX}/Library/bin"
+
+daily_shade:
+  module_a_source_directory: "${PROJECT_ROOT}/external/module_a5"
+  module_a_python: "python"
+  output_directory: "results/daily_shade_2019"
+  file_pattern: "City_{city_id}_moduleA_500m_{year}.nc"
+  voxel_dxy_m: 30.0
+  voxel_dz_m: 5.0
+  output_resolution_deg: 0.0045
+  minimum_incoming_energy_j_m2_day: 0.0
+  incoming_energy_median_fraction: 0.05
+  incoming_energy_sensitivity_fractions: [0.02, 0.10]
+  maximum_match_distance_deg: 0.0046
+
+extraction:
+  minimum_city_fraction: 0.05
+  local_daylight_hours: [10, 11, 12, 13, 14, 15, 16]
+  local_utc_offsets:
+    Phoenix: -7
+    Paris: 1
+    New Delhi: 5.5
+    Madrid: 1
+
+analysis:
+  hot_day_quantile: 0.90
+  minimum_lst_days_annual: 60
+  minimum_lst_days_hot: 10
+  spatial_block_pixels: 4
+  spline_df: 4
+
+output:
+  directory: results/thermal_dose_response_city_screening
+
+runtime:
+  analysis_python: "python"

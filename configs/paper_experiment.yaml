@@ -1,0 +1,70 @@
+project:
+  name: ceus_subarticle1_full_experiment
+  random_seed: 20260607
+
+grid:
+  coarse_resolution_m: 500.0
+  subcell_resolution_m: 25.0
+  vertical_resolution_m: 5.0
+  evaluation_resolution_m: 100.0
+
+physics:
+  extinction_coefficient: 0.5
+  clumping_index: 0.9
+  crown_fraction: 0.7
+  min_vegetation_height_m: 1.0
+  min_lai: 0.1
+  lai_is_area_mean: true
+
+occupancy:
+  building_method: bayer
+  building_phase: [0, 0]
+  vegetation_method: bayer
+  vegetation_phase: [3, 5]
+
+solar:
+  directions:
+    - {azimuth_deg: 0.0, elevation_deg: 10.0}
+    - {azimuth_deg: 45.0, elevation_deg: 10.0}
+    - {azimuth_deg: 90.0, elevation_deg: 10.0}
+    - {azimuth_deg: 135.0, elevation_deg: 10.0}
+    - {azimuth_deg: 180.0, elevation_deg: 10.0}
+    - {azimuth_deg: 225.0, elevation_deg: 10.0}
+    - {azimuth_deg: 270.0, elevation_deg: 10.0}
+    - {azimuth_deg: 315.0, elevation_deg: 10.0}
+    - {azimuth_deg: 0.0, elevation_deg: 20.0}
+    - {azimuth_deg: 45.0, elevation_deg: 20.0}
+    - {azimuth_deg: 90.0, elevation_deg: 20.0}
+    - {azimuth_deg: 135.0, elevation_deg: 20.0}
+    - {azimuth_deg: 180.0, elevation_deg: 20.0}
+    - {azimuth_deg: 225.0, elevation_deg: 20.0}
+    - {azimuth_deg: 270.0, elevation_deg: 20.0}
+    - {azimuth_deg: 315.0, elevation_deg: 20.0}
+    - {azimuth_deg: 0.0, elevation_deg: 35.0}
+    - {azimuth_deg: 45.0, elevation_deg: 35.0}
+    - {azimuth_deg: 90.0, elevation_deg: 35.0}
+    - {azimuth_deg: 135.0, elevation_deg: 35.0}
+    - {azimuth_deg: 180.0, elevation_deg: 35.0}
+    - {azimuth_deg: 225.0, elevation_deg: 35.0}
+    - {azimuth_deg: 270.0, elevation_deg: 35.0}
+    - {azimuth_deg: 315.0, elevation_deg: 35.0}
+    - {azimuth_deg: 0.0, elevation_deg: 50.0}
+    - {azimuth_deg: 45.0, elevation_deg: 50.0}
+    - {azimuth_deg: 90.0, elevation_deg: 50.0}
+    - {azimuth_deg: 135.0, elevation_deg: 50.0}
+    - {azimuth_deg: 180.0, elevation_deg: 50.0}
+    - {azimuth_deg: 225.0, elevation_deg: 50.0}
+    - {azimuth_deg: 270.0, elevation_deg: 50.0}
+    - {azimuth_deg: 315.0, elevation_deg: 50.0}
+
+synthetic:
+  domain_size_m: 2000.0
+  reference_resolution_m: 10.0
+  reference_vertical_resolution_m: 5.0
+  morphologies: [highrise, compact, green, arid]
+  bernoulli_repeats: 50
+
+output:
+  directory: results/paper_experiment
+  save_maps: true
+
