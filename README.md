@@ -1,6 +1,6 @@
 # Urban shade subgrid reconstruction
 
-This repository contains the reproducible Python implementation for a CEUS-oriented study on
+This repository contains the reproducible Python implementation for a research-oriented study on
 subgrid reconstruction of urban shortwave shading. The code converts coarse urban morphology
 variables into physically constrained 3D proxy geometry using Bayer ordered dithering, voxelizes
 building and vegetation components, performs 3D ray tracing, validates the downscaled shade dose
