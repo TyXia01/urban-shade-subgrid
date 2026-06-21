@@ -5,6 +5,7 @@ subgrid reconstruction of urban shortwave shading. The code converts coarse urba
 variables into physically constrained 3D proxy geometry using Bayer ordered dithering, voxelizes
 building and vegetation components, performs 3D ray tracing, validates the downscaled shade dose
 against Phoenix LiDAR reference data, and tests shade-LST cooling mechanisms.
+<img width="5231" height="2024" alt="Figure4_LiDAR_optical_time_maps" src="https://github.com/user-attachments/assets/838a8de7-8eed-43fe-aedc-c196abf089d4" />
 
 ## What is included
 
